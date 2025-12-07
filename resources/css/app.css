@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@layer base {
+    html,body{
+        font-family: "Plus Jakarta Sans", sans-serif;
+        border-style: none;
+    }
+    body{
+        @apply overflow-y-hidden;
+    }
+}
+.active{
+    @apply bg-blue-900 text-white;
+}
+.active-dropdown{
+    @apply bg-blue-950 text-white;
+}
+#html5-qrcode-button-camera-start, #html5-qrcode-button-camera-permission{
+    @apply mb-5 text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 dark:bg-blue-600 dark:hover:bg-blue-700 focus:outline-none dark:focus:ring-blue-800;
+}
+#html5-qrcode-anchor-scan-type-change{
+    @apply text-gray-900 hover:text-white border border-gray-800 hover:bg-gray-900 focus:ring-4 focus:outline-none focus:ring-gray-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center me-2 mb-2 dark:border-gray-600 dark:text-gray-400 dark:hover:text-white dark:hover:bg-gray-600 dark:focus:ring-gray-800;
+}
+
+/* ==== Global Custom DataTables ==== */
+
+/* Header table */
+table.dataTable thead th {
+    background-color: #f8f9fa; /* soft gray */
+    font-weight: 600;
+    border-bottom: 2px solid #dee2e6;
+}
+
+/* Sel data */
+table.dataTable td,
+table.dataTable th {
+    padding: 12px 16px; /* lebih lega */
+    vertical-align: middle;
+}
+
+/* Row dengan spacing antar baris */
+table.dataTable {
+    border-collapse: separate !important;
+    border-spacing: 0 8px !important;
+}
+
+/* Row seperti card */
+table.dataTable tbody tr {
+    background: #fff;
+    border: 1px solid #dee2e6;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+/* Hover effect */
+table.dataTable tbody tr:hover {
+    background-color: #f1f3f5;
+}
+
+/* Action button spacing */
+table.dataTable td .btn {
+    margin-right: 4px;
+}
+
+
+
+/* ✅ Responsive Table Universal */
+.table-responsive {
+    border-style: none;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch; /* smooth scroll di iOS */
+}
+
+.table-responsive table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px; /* minimal lebar agar tidak hancur saat banyak kolom */
+}
+
+.table-responsive th,
+.table-responsive td {
+    white-space: nowrap; /* biar kolom tidak turun ke bawah */
+}
+
+/* ✅ Mobile friendly tampilan */
+@media (max-width: 640px) {
+    .table-responsive table {
+        font-size: 0.875rem; /* text sedikit lebih kecil */
+        min-width: 100%; /* full width */
+    }
+
+    .table-responsive th,
+    .table-responsive td {
+        padding: 0.5rem;
+    }
+
+    .table-responsive thead {
+        display: none; /* sembunyikan header di mobile */
+    }
+
+    .table-responsive tbody tr {
+        display: block;
+        margin-bottom: 1rem;
+        border: 1px solid #e5e7eb;
+        border-radius: 0.5rem;
+        background: #fff;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    }
+
+    .table-responsive tbody td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        text-align: right;
+        border: none;
+        border-bottom: 1px solid #f3f4f6;
+        padding: 0.75rem;
+    }
+
+    .table-responsive tbody td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        text-transform: capitalize;
+        color: #374151;
+        text-align: left;
+    }
+
+    .table-responsive tbody td:last-child {
+        border-bottom: none;
+    }
+}
